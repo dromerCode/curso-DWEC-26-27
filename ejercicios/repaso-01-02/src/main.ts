@@ -26,3 +26,4 @@ for (let i = 0; i < ejercicios.length; i++) {
   console.log(`\n===== Ejercicio ${i + 1} =====`)
   ejercicios[i]()
 }
+

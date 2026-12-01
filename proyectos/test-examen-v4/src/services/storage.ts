@@ -1,7 +1,7 @@
 import type { Book } from '../types/book';
 import { initialBooks } from './books';
 
-const STORAGE_KEY = 'examen:books';
+const STORAGE_KEY = import.meta.env.VITE_STORAGE_KEY ?? 'examen:books';
 
 export function isBook(value: unknown): value is Book {
   if (
