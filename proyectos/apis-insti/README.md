@@ -16,11 +16,11 @@ Los datos viven en memoria: **reiniciar = volver al estado inicial**.
 | 1493 | AmazonBooks | `GET /api/books`, `/api/books/:id`, `/stats`, `/health` | array directo. `/stats` sin `/api` |
 | 1494 | Restaurante | `GET /api/platos`, `/api/platos/:id`, `/stats` | campos en español (`nombre`, `categoria`, `calorias`, `ingredientes[]`, `imagen`) |
 | 1495 | IncidTech (JWT) | `GET /api/incidents`, `POST /api/incidents`, `DELETE /api/incidents/:id`, `POST /api/auth/login`, `GET /api/auth/me` | todo va envuelto en `{ ok, data }` / `{ ok, error }`. Login: `data.token` |
-| **1496** | **PS4 Game Store («Examen React 2026»)** | ver abajo | **la del examen** |
+| **1496** | **PS4 Game Store («Examen React 2026»)** | ver abajo | fue la del examen de React de feb-2026 (año pasado) |
 
 Usuarios: `alumno@test.com` / `123456` (y `profesor@test.com` / `123456`).
 
-## 1496 · PS4 Game Store (la importante)
+## 1496 · PS4 Game Store (la más completa)
 - `GET /api/games?page=1&limit=20&search=dark&sort=title&order=asc` → `{ games, pagination: { page, limit, total, totalPages } }`.
   Por defecto `limit=40`, `sort=date`, `order=desc`. `sort`: `date | title | created_at`. `search` busca en título **y** CUSA.
 - `GET /api/games/:id` → el juego + `links[]` + `screenshots[]` + `is_favorite`. 404 → `{ error: 'Game not found' }`.
