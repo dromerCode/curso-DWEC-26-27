@@ -1,0 +1,67 @@
+ IncidTech · APIs del departamento 
+ Saltar a la documentación </> APIs DEL DEPARTAMENTO IES Hermenegildo Lanz Volver al laboratorio 
+API / Desarrollo de Interfaces · React + TypeScript 
+IncidTech 
+De la incidencia a la solución. 
+Construye un panel de soporte con prioridades y sesiones de usuario. Consulta incidencias, crea nuevos avisos y gestiona su eliminación. 
+ Consulta · creación · borrado Examen 2026 JSON Red del centro / VPN 
+SERVICE DESK / WORKFLOW 
+ 01 Detecta el problema 
+ 02 Asigna su prioridad 
+ 03 Gestiona la incidencia 
+Esquema ilustrativo del flujo de soporte 
+Ilustración propia / sin datos de usuarios 
+ BASE URL http://192.168.50.119:1495 Copiar URL 
+DOCUMENTACIÓN Rutas disponibles Modelo de datos Autenticación Antes de empezar 
+PUERTO / 1495 
+Lo que puedes construir 7 rutas 
+ Consulta · creación · borrado. No hay PUT ni PATCH: las incidencias no se pueden editar con esta API. Buscar una ruta o un método 
+No hay rutas que coincidan. Limpiar búsqueda GET /api/incidents Público 
+Lista todas las incidencias; lectura pública. Abrir ejemplo GET /api/incidents, nueva pestaña POST /api/incidents JWT requerido 
+Crea una incidencia. title y description son obligatorios; priority debe ser alta, media o baja. Devuelve 201 al crearla. 
+ {
+ "title": "Mi incidencia",
+ "description": "Descripción del problema",
+ "priority": "media"
+} 
+Envía JSON con Content-Type: application/json . 
+Cabecera requerida: Authorization: Bearer <tu_token> . DELETE /api/incidents/:id JWT requerido 
+Elimina una incidencia por ID. Devuelve 404 si no existe. 
+Cabecera requerida: Authorization: Bearer <tu_token> . POST /api/auth/login Público 
+Inicia sesión con email y password. Devuelve el JWT y los datos del usuario. 
+ {
+ "email": "TU_EMAIL",
+ "password": "TU_CLAVE"
+} 
+Envía JSON con Content-Type: application/json . GET /api/auth/me JWT requerido 
+Consulta el usuario de la sesión. 
+Cabecera requerida: Authorization: Bearer <tu_token> . GET /api/health Público 
+Estado del servicio y número actual de incidencias. Abrir ejemplo GET /api/health, nueva pestaña GET /api/reset Administración 
+Restauración administrativa de las incidencias. Requiere la clave del profesor; cambia datos aunque utilice GET. No ejecutar desde el explorador. 
+ESTRUCTURA DE LA RESPUESTA 
+Datos listos para tu interfaz. 
+Objeto con ok y data (array de incidencias). La creación devuelve ok y data; el borrado, ok y message. 
+id, title, description, priority, status, createdAt 
+ EJEMPLO ABREVIADO · LA RESPUESTA REAL PUEDE VARIAR {
+ "ok": true,
+ "data": [
+ {
+ "id": 1,
+ "title": "Ejemplo de incidencia",
+ "priority": "alta",
+ "status": "abierta"
+ }
+ ]
+} 
+Una sesión, un token. 
+Inicia sesión en POST /api/auth/login con el email y la contraseña facilitados para la práctica. Conserva el JWT de la respuesta y envíalo en las rutas protegidas. 
+ Authorization: Bearer <tu_token> 
+El listado de incidencias es público. Las operaciones protegidas están identificadas individualmente en cada ruta. 
+Usuarios de prueba 
+ Email Password 
+ alumno@test.com 123456 
+ profesor@test.com 123456 
+Antes de empezar 
+Usa la dirección por IP y puerto en tus peticiones. Las imágenes de la respuesta utilizan rutas locales: combínalas con la URL base cuando tu interfaz se sirva desde otro origen. Los enlaces «Abrir ejemplo GET» solo consultan datos; las operaciones de escritura se muestran como documentación. 
+Entorno de examen: al arrancar se restauran las 50 incidencias iniciales. Cada 10 minutos se comprueba el total y, si quedan menos de 10, se restauran las 50 originales. Si quedan 10 o más, se conservan los cambios. 
+Profesor: Isaías Fernández Lozano · Desarrollo de Interfaces · React + TypeScript. Sigue el enunciado de tu práctica o examen para las condiciones de uso. Departamento de Informática / IES Hermenegildo Lanz IncidTech · :1495 

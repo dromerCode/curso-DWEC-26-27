@@ -1,0 +1,9 @@
+{
+  "name": "apis-insti",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "rapido": "DELAY=0 node server.mjs"
+  }
+}

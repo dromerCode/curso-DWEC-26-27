@@ -1,0 +1,35 @@
+ Restaurante · APIs del departamento 
+ Saltar a la documentación </> APIs DEL DEPARTAMENTO IES Hermenegildo Lanz Volver al laboratorio 
+API / DWEC · JavaScript 
+Restaurante 
+Los datos están servidos. 
+Platos, ingredientes e imágenes para dar forma a una carta digital. Combina información, filtros en cliente y una presentación con buen gusto. 
+ Solo lectura Examen 2025 JSON Red del centro / VPN 
+ Teriyaki Chicken Casserole Corba Beef and Mustard Pie 
+Imágenes servidas por esta API 
+ BASE URL http://192.168.50.119:1494 Copiar URL 
+DOCUMENTACIÓN Rutas disponibles Modelo de datos Antes de empezar 
+PUERTO / 1494 
+Lo que puedes construir 5 rutas 
+ Solo lectura. No admite altas, edición ni borrado. Buscar una ruta o un método 
+No hay rutas que coincidan. Limpiar búsqueda GET /api/platos Público 
+Devuelve el menú completo. Abrir ejemplo GET /api/platos, nueva pestaña GET /api/platos/:id Público 
+Consulta un plato por identificador. Si no existe, devuelve 404. Abrir ejemplo GET /api/platos/:id, nueva pestaña GET /images/:nombre_imagen Público 
+Sirve las fotografías locales indicadas por el campo imagen. Abrir ejemplo GET /images/:nombre_imagen, nueva pestaña GET /health Público 
+Estado, tiempo de actividad y fecha del servidor. Abrir ejemplo GET /health, nueva pestaña GET /stats Público 
+Número de platos y categorías del menú. Abrir ejemplo GET /stats, nueva pestaña 
+ESTRUCTURA DE LA RESPUESTA 
+Datos listos para tu interfaz. 
+Array de platos; el detalle devuelve un único objeto. 
+id, nombre, categoria, origen, calorias, ingredientes, imagen 
+ EJEMPLO ABREVIADO · LA RESPUESTA REAL PUEDE VARIAR [
+ {
+ "id": 52772,
+ "nombre": "Teriyaki Chicken Casserole",
+ "categoria": "Chicken",
+ "imagen": "/images/52772.jpg"
+ }
+] 
+Antes de empezar 
+Usa la dirección por IP y puerto en tus peticiones. Las imágenes de la respuesta utilizan rutas locales: combínalas con la URL base cuando tu interfaz se sirva desde otro origen. Los enlaces «Abrir ejemplo GET» solo consultan datos; las operaciones de escritura se muestran como documentación. 
+Profesor: Isaías Fernández Lozano · DWEC · JavaScript. Sigue el enunciado de tu práctica o examen para las condiciones de uso. Departamento de Informática / IES Hermenegildo Lanz Restaurante · :1494 

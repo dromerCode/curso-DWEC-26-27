@@ -1,0 +1,38 @@
+ AmazonBooks Lite · APIs del departamento 
+ Saltar a la documentación </> APIs DEL DEPARTAMENTO IES Hermenegildo Lanz Volver al laboratorio 
+API / DWEC · JavaScript 
+AmazonBooks Lite 
+Cada libro, una interfaz. 
+Una biblioteca local para practicar con datos reales: títulos, autores, categorías y portadas. Tu aplicación pone la siguiente página. 
+ Solo lectura Examen 2025 JSON Red del centro / VPN 
+ El océano al final del camino Ready Player One Luna nueva 
+Imágenes servidas por esta API 
+ BASE URL http://192.168.50.119:1493 Copiar URL 
+DOCUMENTACIÓN Rutas disponibles Modelo de datos Antes de empezar 
+PUERTO / 1493 
+Lo que puedes construir 5 rutas 
+ Solo lectura. No admite altas, edición ni borrado. Buscar una ruta o un método 
+No hay rutas que coincidan. Limpiar búsqueda GET /api/books Público 
+Devuelve todos los libros de la biblioteca. Abrir ejemplo GET /api/books, nueva pestaña GET /api/books/:id Público 
+Consulta un libro por su ID numérico. Si no existe, devuelve 404. Abrir ejemplo GET /api/books/:id, nueva pestaña GET /images/libro-X.jpg Público 
+Portada local: sustituye X por el número del libro o utiliza su campo cover. Abrir ejemplo GET /images/libro-X.jpg, nueva pestaña GET /health Público 
+Estado, tiempo de actividad, número de libros y puerto del servidor. Abrir ejemplo GET /health, nueva pestaña GET /stats Público 
+Totales por categoría, media de páginas y libros más antiguo y reciente. Abrir ejemplo GET /stats, nueva pestaña 
+Prueba una portada 
+Cada libro incluye un campo cover con la ruta de su imagen. Añádela a la URL base de la API para mostrar la portada en tu aplicación. 
+ http://192.168.50.119:1493/images/libro-8.jpg Abrir portada de ejemplo 
+ESTRUCTURA DE LA RESPUESTA 
+Datos listos para tu interfaz. 
+Array de libros; el detalle devuelve un único objeto. 
+id, title, author, year, pages, isbn, category, description, cover, coverDownloaded 
+ EJEMPLO ABREVIADO · LA RESPUESTA REAL PUEDE VARIAR [
+ {
+ "id": 1,
+ "title": "Harry Potter y la piedra filosofal",
+ "year": 1997,
+ "cover": "/images/libro-1.jpg"
+ }
+] 
+Antes de empezar 
+Usa la dirección por IP y puerto en tus peticiones. Las imágenes de la respuesta utilizan rutas locales: combínalas con la URL base cuando tu interfaz se sirva desde otro origen. Los enlaces «Abrir ejemplo GET» solo consultan datos; las operaciones de escritura se muestran como documentación. 
+Profesor: Isaías Fernández Lozano · DWEC · JavaScript. Sigue el enunciado de tu práctica o examen para las condiciones de uso. Departamento de Informática / IES Hermenegildo Lanz AmazonBooks Lite · :1493 

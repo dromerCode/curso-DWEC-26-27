@@ -1,0 +1,84 @@
+ PS4 Game Store · APIs del departamento 
+ Saltar a la documentación </> APIs DEL DEPARTAMENTO IES Hermenegildo Lanz Volver al laboratorio 
+API / DWEC · React 
+PS4 Game Store 
+El siguiente nivel empieza aquí. 
+Un catálogo de videojuegos para desarrollar una tienda con búsqueda, paginación, fichas y favoritos. Aprende qué puede hacer cada sesión. 
+ Consulta · edición · borrado Examen 2026 JSON Red del centro / VPN 
+ Dark Devotion ACA NeoGeo The Super Spy Bee Flowers Royal Garden 
+Imágenes servidas por esta API 
+ BASE URL http://192.168.50.119:1496 Copiar URL 
+DOCUMENTACIÓN Rutas disponibles Modelo de datos Autenticación Antes de empezar 
+PUERTO / 1496 
+Lo que puedes construir 15 rutas 
+ Consulta · edición · borrado. No hay POST /api/games. El alta se realiza mediante las herramientas de importación del servidor. Buscar una ruta o un método 
+No hay rutas que coincidan. Limpiar búsqueda GET /api/games Público 
+Lista juegos con paginación, búsqueda por título o CUSA y ordenación. 
+ Parámetros de consulta 
+page=1&limit=20&search=dark&sort=title&order=asc. Valores de sort: date, title, created_at; order: asc o desc. Por defecto: limit=40, sort=date, order=desc. Abrir ejemplo GET /api/games, nueva pestaña GET /api/games/:id Público 
+Ficha del juego, enlaces, capturas e indicador de favorito. Abrir ejemplo GET /api/games/:id, nueva pestaña PUT /api/games/:id Público 
+Edita campos existentes del juego. Esta ruta es pública en la implementación actual. Devuelve 404 si el juego no existe. 
+ {
+ "title": "Nuevo título",
+ "description": "Descripción actualizada",
+ "firmware": "5.05",
+ "size": "46 GB"
+} 
+Envía JSON con Content-Type: application/json . DELETE /api/games/:id JWT requerido 
+Elimina el juego y sus datos asociados. Si quedan menos de 50 juegos, puede restaurarse automáticamente la base de datos de respaldo. 
+Cabecera requerida: Authorization: Bearer <tu_token> . GET /api/favorites JWT requerido 
+Lista los juegos favoritos; requiere sesión. 
+Cabecera requerida: Authorization: Bearer <tu_token> . POST /api/favorites/:gameId JWT requerido 
+Añade un juego a favoritos. Devuelve 201; 409 si ya estaba marcado. 
+Cabecera requerida: Authorization: Bearer <tu_token> . DELETE /api/favorites/:gameId JWT requerido 
+Retira un juego de favoritos. 
+Cabecera requerida: Authorization: Bearer <tu_token> . POST /api/auth/login Público 
+Inicia sesión con email y password; devuelve el JWT. 
+ {
+ "email": "TU_EMAIL",
+ "password": "TU_CLAVE"
+} 
+Envía JSON con Content-Type: application/json . GET /api/auth/me JWT requerido 
+Consulta el usuario autenticado. 
+Cabecera requerida: Authorization: Bearer <tu_token> . GET /api/health Público 
+Estado del servidor, estadísticas de la base de datos e inventario de rutas. Abrir ejemplo GET /api/health, nueva pestaña GET /images/:filename Público 
+Sirve portadas y capturas locales. Abrir ejemplo GET /images/:filename, nueva pestaña POST /api/ai/recommend Público 
+Solicita recomendaciones a la IA del centro. Requiere title; puede devolver 502 si el servicio externo no responde. 
+ {
+ "title": "Dark Devotion"
+} 
+Envía JSON con Content-Type: application/json . POST /api/scraper/scan Administración 
+Importa un listado de juegos desde la fuente configurada. Modifica la base de datos; no forma parte de una consulta. 
+ {
+ "maxPages": 5
+} 
+Envía JSON con Content-Type: application/json . POST /api/scraper/game/:id Administración 
+Importa detalles de un juego: enlaces, imágenes y metadatos. Modifica la base de datos. POST /api/reset Administración 
+Restaura la base de datos desde el respaldo local. Operación administrativa de escritura; no se ejecuta desde esta página. 
+ESTRUCTURA DE LA RESPUESTA 
+Datos listos para tu interfaz. 
+Listado: objeto con games y pagination (page, limit, total, totalPages). Detalle: objeto del juego con links, screenshots e is_favorite. 
+id, title, url, date, cover, voice, subtitles, notes, size, firmware, description, meta_desc, screen_languages, guide, cusa, created_at, updated_at, is_favorite. El detalle incluye además links y screenshots. 
+ EJEMPLO ABREVIADO · LA RESPUESTA REAL PUEDE VARIAR {
+ "games": [
+ {
+ "id": 1,
+ "title": "Dark Devotion",
+ "cover": "/images/cover_1_Dark_Devotion.jpg"
+ }
+ ],
+ "pagination": {
+ "page": 1,
+ "limit": 1,
+ "total": 50,
+ "totalPages": 50
+ }
+} 
+Una sesión, un token. 
+Inicia sesión en POST /api/auth/login con el email y la contraseña facilitados para la práctica. Conserva el JWT de la respuesta y envíalo en las rutas protegidas. 
+ Authorization: Bearer <tu_token> 
+El listado de juegos es público. Las operaciones protegidas están identificadas individualmente en cada ruta. 
+Antes de empezar 
+Usa la dirección por IP y puerto en tus peticiones. Las imágenes de la respuesta utilizan rutas locales: combínalas con la URL base cuando tu interfaz se sirva desde otro origen. Los enlaces «Abrir ejemplo GET» solo consultan datos; las operaciones de escritura se muestran como documentación. 
+Los favoritos requieren autenticación, incluida su lectura. Tras borrar un juego, si quedan menos de 50, se restaura la copia de respaldo completa; se pierden los cambios existentes en la base de datos. Las ediciones no se restauran automáticamente por tiempo. Las rutas de importación, IA y restauración son herramientas auxiliares: no se ejecutan automáticamente al abrir esta página. 
+Profesor: Isaías Fernández Lozano · DWEC · React. Sigue el enunciado de tu práctica o examen para las condiciones de uso. Departamento de Informática / IES Hermenegildo Lanz PS4 Game Store · :1496 
