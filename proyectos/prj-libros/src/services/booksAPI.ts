@@ -15,6 +15,3 @@ export async function getBook(id: number, signal: AbortSignal): Promise<Book> {
   return data;
 }
 
-
-export const API_URL = ''
-export async function getBooks(signal: AbortSignal): P
