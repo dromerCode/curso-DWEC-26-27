@@ -1,0 +1,61 @@
+/* Filmoteca · Simulacro React
+   Estilos ya hechos: NO se modifican.
+
+   CONTRATO (lo que tu código debe generar para que se vea bien y se pueda corregir):
+   - Lista:  <h1>, <div class="toolbar">, <p class="counter">, <section class="stats">
+             y <ul class="movies"> (o <p class="empty"> si no hay películas).
+   - Ficha:  <section class="details"> con dos botones y un <article>.
+   - Reseñas: <ul class="reviews"> con un <li> por reseña, y debajo el <form>.
+   - Avisos: <p class="loading"> y class="error".
+   - Un botón activo se marca SOLO con aria-pressed="true". */
+
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6675;
+  --line: #d3dae2;
+  --accent: #1f4e8c;
+  --done: #2f7d4a;
+  --danger: #b42318;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 2rem 16px 4rem; }
+h1 { margin: 0 0 1rem; font-size: 2rem; }
+button, input, textarea { font: inherit; border-radius: 8px; border: 1px solid var(--line); padding: 0.5rem 0.75rem; }
+button { background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+button[type='submit'] { background: var(--accent); border-color: var(--accent); color: #fff; justify-self: start; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.toolbar input { flex: 1 1 260px; background: var(--surface); }
+.counter { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.stats p { margin: 0; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.stats span { display: block; color: var(--muted); font-size: 0.85rem; }
+.stats strong { font-size: 1.1rem; }
+.movies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+.movies li { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.movies img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--line); }
+.movies h2 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.movies p, .movies small { margin: 0; color: var(--muted); }
+.movies h2 + p { margin-bottom: auto; }
+.movies button[aria-pressed='true'] { background: var(--done); border-color: var(--done); }
+.details > button { margin: 0 0.5rem 1rem 0; }
+.details article { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.details article > img { float: left; width: 200px; aspect-ratio: 2 / 3; object-fit: cover; margin: 0 1.25rem 1rem 0; border-radius: 8px; background: var(--line); }
+.details h2 { margin: 0; }
+.details h3 { clear: both; }
+.reviews { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.5rem; }
+.reviews li { padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+.reviews span { margin-left: 0.5rem; color: var(--muted); }
+.reviews p { margin: 0.25rem 0 0.5rem; }
+form { display: grid; gap: 0.75rem; max-width: 480px; }
+label { display: grid; gap: 0.25rem; font-weight: 600; }
+label input, label textarea { font-weight: 400; }
+.error { color: var(--danger); font-weight: 600; }
+.loading, .empty { color: var(--muted); }

@@ -1,0 +1,143 @@
+<div class="no-overflow"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+#pq{--papel:#EEF2F0;--tinta:#1B2A3A;--cable:#0E7C7B;--alto:#F2A900;--blanco:#FBFCFB;--rojo:#B3412F;--verde:#2E7D4F;--gris:#5B6B7A;
+font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.6;font-size:17px;margin:0;padding:0 0 50px}
+#pq *{box-sizing:border-box}
+#pq h1,#pq h2,#pq h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;color:inherit}
+#pq h3{font-size:1.1rem;margin-top:1.2em}
+#pq .wrap{max-width:1050px;margin:0 auto;padding:0 20px}
+#pq section{padding:34px 0;border-top:2px solid #DCE4E1}
+#pq .hero{background:radial-gradient(900px 300px at 85% 0%,#334155 0%,transparent 60%),linear-gradient(135deg,#0f172a,#1B2A3A 55%,#334155);color:#F8FAFC;padding:44px 0 34px}
+#pq .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);color:#fff!important}
+#pq .kicker{font-family:"Space Grotesk",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;color:#FCD34D;margin:0 0 6px}
+#pq .hero p{color:#E2E8F0;max-width:80ch}
+#pq .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+#pq .toc a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(252,211,77,.4);border-radius:10px;padding:10px 12px;color:#fff!important;text-decoration:none;font-family:"Space Grotesk",sans-serif}
+#pq .toc a b{color:#FCD34D;display:block;font-size:.8rem;letter-spacing:.1em}
+#pq .toc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pq .step{counter-increment:st;position:relative;background:var(--blanco);border:1px solid #C5D0CC;border-radius:12px;padding:14px 16px 14px 60px;margin:12px 0}
+#pq .steps{counter-reset:st}
+#pq .step::before{content:counter(st);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--cable);color:#fff;font:700 1rem "Space Grotesk",sans-serif;display:flex;align-items:center;justify-content:center}
+#pq .step h3{margin:0 0 6px}
+#pq .cmd{position:relative;margin:8px 0}
+#pq pre{background:#030712;color:#e5e7eb;font:14px/1.5 "JetBrains Mono",monospace;border-radius:10px;padding:14px 16px;white-space:pre-wrap;margin:0}
+#pq .cp{position:absolute;top:8px;right:8px;font:700 .8rem "Space Grotesk",sans-serif;background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+#pq .cp:focus-visible{outline:3px solid var(--alto)}
+#pq code{font-family:"JetBrains Mono",monospace;background:#e2e8f0;border-radius:4px;padding:1px 5px}
+#pq kbd{color:#1B2A3A!important;box-shadow:none!important;font-weight:700;font-family:"JetBrains Mono",monospace;background:#fff;border:1px solid #94a3b8;border-bottom-width:3px;border-radius:5px;padding:0 6px;font-size:.9em}
+#pq table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem}
+#pq th,#pq td{border:1px solid #B7C4C0;padding:7px 10px;text-align:left;vertical-align:top}
+#pq th{background:var(--tinta);color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:500}
+#pq .ok{border-left:5px solid var(--verde);background:#E5F2EA;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+#pq .warn{border-left:5px solid var(--rojo);background:#FBEAE7;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+#pq .note{border-left:5px solid var(--alto);background:#FDF5DC;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+#pq .tree{font:14px/1.5 "JetBrains Mono",monospace;background:#fff;border:1px solid #C5D0CC;border-radius:10px;padding:12px 16px;white-space:pre}
+#pq .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+</style>
+<style>
+#pq details{background:var(--blanco);border:1px solid #C5D0CC;border-radius:10px;margin:10px 0}
+#pq summary{cursor:pointer;padding:10px 14px;font-family:"Space Grotesk",sans-serif;font-weight:700}
+#pq summary:hover{background:#E3ECE9}
+#pq summary:focus-visible{outline:3px solid var(--alto);outline-offset:2px}
+#pq details>:not(summary){margin-left:14px;margin-right:14px}
+#pq details[open]{padding-bottom:10px}
+#pq .file{font:700 .85rem "JetBrains Mono",monospace;color:var(--cable);margin:14px 0 4px}
+#pq .hero .tag{display:inline-block;background:#4338ca;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:6px}
+#pq .key{background:#1B2A3A;color:#F8FAFC;border-radius:12px;padding:16px 20px;font-size:1.05rem}
+#pq .key strong{color:#FCD34D}
+</style>
+<style>
+#pq code,#pq pre{font-variant-ligatures:none}
+#pq pre{white-space:pre;overflow-x:auto}
+#pq pre .token{background:none!important;text-shadow:none!important}
+#pq pre .token.comment{color:#8b949e;font-style:italic}
+#pq pre .token.keyword,#pq pre .token.operator{color:#ff7b72}
+#pq pre .token.string,#pq pre .token.attr-value,#pq pre .token.template-string{color:#a5d6ff}
+#pq pre .token.tag{color:#7ee787}
+#pq pre .token.attr-name,#pq pre .token.number,#pq pre .token.boolean{color:#79c0ff}
+#pq pre .token.function{color:#d2a8ff}
+#pq pre .token.class-name,#pq pre .token.builtin{color:#ffa657}
+#pq pre .token.punctuation{color:#e6edf3}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" data-manual></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+(function(){function go(){if(!window.Prism)return;document.querySelectorAll('#pq pre').forEach(function(p){var t=p.textContent.trim();p.classList.add('language-'+(/^(npm |cd )/.test(t)?'bash':/^@import/.test(t)?'css':'tsx'));Prism.highlightElement(p)})}
+if(document.readyState==='complete')go();else window.addEventListener('load',go)})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" data-manual></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+(function(){function go(){if(!window.Prism)return;document.querySelectorAll('#pq pre').forEach(function(p){var t=p.textContent.trim();p.classList.add('language-'+(/^(npm |cd )/.test(t)?'bash':/^@import/.test(t)?'css':/^(console|fetch|const promise)/.test(t)?'js':'tsx'));Prism.highlightElement(p)})}
+if(document.readyState==='complete')go();else window.addEventListener('load',go)})();
+</script>
+<style>
+#pq code,#pq pre{font-variant-ligatures:none}
+#pq figure.maqueta{margin:16px 0;background:#fff;border:1px solid #C5D0CC;border-radius:12px;padding:8px;overflow-x:auto}
+#pq figure.maqueta svg{min-width:620px;height:auto;max-width:100%}
+#pq ol li,#pq ul li{margin:4px 0}
+#pq table{border-collapse:collapse;margin:12px 0;width:100%}
+#pq :not(pre)>code{color:#1B2A3A}
+#pq .hero code,#pq .key code{background:rgba(255,255,255,.14);color:#FCD34D}
+</style>
+<div id="pq">
+<header class="hero"><div class="wrap">
+<p class="kicker">DWEC · 2.º DAW · U9 · Sesión 27 · Ejercicio 1 tipo examen</p>
+<h1>Personajes de Rick y Morty</h1>
+</div></header>
+<section><div class="wrap">
+<p>Práctica autónoma: no se entrega. Sigue el mismo esqueleto que el examen del <strong>viernes 18</strong>: cargar datos de una API, pintar tarjetas, cambiar o quitar elementos, buscar y filtrar. Tiempo orientativo: <strong>1 h 30</strong>. Proyecto de partida: el archivo <code>rickmorty-inicio.zip</code> de esta sección.</p>
+<div class="note"><p><strong>Cómo trabajar:</strong> descomprime el proyecto de partida de cada ejercicio, <code>npm install</code> y <code>npm run dev</code>. Las dos APIs son públicas: <strong>no necesitas la red del centro</strong>. Hazlo <strong>sin mirar</strong> tus proyectos anteriores el primer rato; si te atascas, míralos.</p></div>
+<div class="note"><p><strong>Cuenta el tiempo.</strong> El examen dura 3 h 30 y tiene esta forma. Si el ejercicio 1 te lleva mucho más de 1 h 30, apunta en qué parte te has atascado: ahí está lo que hay que repasar.</p></div>
+<div class="key"><p><strong>Regla:</strong> sin <code>any</code>, sin <code>as</code> y sin <code>!</code>. El <code>fetch</code>, solo en el servicio. Los componentes no modifican la lista: avisan al padre. Antes de dar un ejercicio por terminado, <code>npm run build</code> sin errores.</p></div>
+</div></section>
+<section><div class="wrap">
+<h2 id="el-ejercicio">El ejercicio</h2>
+<p><strong>API:</strong> <code><a href="https://rickandmortyapi.com/api/character/1,2,3" class="_blanktarget">https://rickandmortyapi.com/api/character/1,2,3</a>,…,60</code> (escribe los 60 números; puedes generarlos con <code>Array.from</code>). Devuelve directamente un <strong>array</strong> de 60 personajes, sin envolverlo.</p>
+<p>Cada personaje tiene <code>id</code>, <code>name</code>, <code>status</code> (<code>"Alive"</code>, <code>"Dead"</code> o <code>"unknown"</code>), <code>species</code> e <code>image</code>. La imagen ya es una dirección completa: no hay que unirle nada.</p>
+<p><strong>Punto de partida:</strong> <code>rickmorty-inicio.zip</code>. Trae el tipo <code>Character</code> y el filtro <code>StatusFilter</code>. El servicio lo escribes tú.</p>
+<h3 id="parte-1--cargar">Parte 1 · Cargar</h3>
+<p>Al abrir la página se piden los personajes <strong>una sola vez</strong>.</p>
+<ol type="1">
+<li>Mientras llegan, se ve «Cargando personajes…».</li>
+<li>Si falla, se ve el mensaje de error.</li>
+<li>Si sales de la pantalla antes de tiempo, la petición se cancela.</li>
+</ol>
+<p><strong>Comprueba:</strong> el contador dice 60 personajes. Escribe mal la dirección de la API y debe salir el error. Déjala como estaba.</p>
+<h3 id="parte-2--las-tarjetas">Parte 2 · Las tarjetas</h3>
+<p>Un componente <code>CharacterCard</code>. Cada tarjeta muestra la imagen, el nombre, la especie y el estado.</p>
+<h3 id="parte-3--resucitar-y-eliminar">Parte 3 · Resucitar y eliminar</h3>
+<ol type="1">
+<li>Los personajes que <strong>no</strong> están vivos tienen un botón «Resucitar», que cambia su estado a <code>Alive</code>. Los vivos no lo tienen.</li>
+<li>Todos tienen un botón «Eliminar», que los quita de la lista.</li>
+</ol>
+<p>Los cambios son <strong>solo en pantalla</strong>: la API no se entera, y al recargar todo vuelve como estaba.</p>
+<p><strong>Comprueba:</strong> resucita a un personaje muerto: su botón desaparece y su estado cambia.</p>
+<h3 id="parte-4--buscar-por-nombre">Parte 4 · Buscar por nombre</h3>
+<p>Un formulario de React 19 con un campo y el botón «Buscar». No distingue mayúsculas, no pide nada al servidor y, si no hay resultados, dice «Ningún personaje coincide.».</p>
+<p><strong>Comprueba:</strong> al buscar <code>rick</code> salen <strong>7</strong> personajes.</p>
+<h3 id="parte-5--filtrar-por-estado">Parte 5 · Filtrar por estado</h3>
+<p>Añade un desplegable con «Todos», «Vivos», «Muertos» y «Desconocido». Se aplica junto con el texto.</p>
+<p><strong>Comprueba:</strong></p>
+<ol type="1">
+<li>«Muertos» enseña <strong>18</strong> y «Vivos» enseña <strong>31</strong>, «Desconocido» <strong>12</strong>.</li>
+<li>Con «Muertos», resucita a uno: desaparece de la lista (ya no es de los muertos).</li>
+<li>Después de buscar, el desplegable conserva la opción elegida.</li>
+</ol>
+</div></section>
+<section><div class="wrap">
+<h2 id="para-comprobar-que-lo-has-entendido">Para comprobar que lo has entendido</h2>
+<ol type="1">
+<li>¿Por qué la lista está en <code>App</code> y no en <code>CharacterCard</code>?</li>
+<li>¿Qué método usas para cambiar <strong>un</strong> personaje y cuál para quitar uno? ¿Por qué no se modifica el array?</li>
+<li>¿Qué es un estado derivado? Pon un ejemplo de este ejercicio.</li>
+<li>¿Por qué el <code>select</code> del formulario lleva <code>key</code>?</li>
+</ol>
+</div></section>
+</div>
+<script>
+(function(){try{
+document.querySelectorAll('#pq .cmd').forEach(function(c){var b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Copiar';b.onclick=function(){var t=c.querySelector('pre').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado'},function(){b.textContent='Selecciona y copia'});setTimeout(function(){b.textContent='Copiar'},2000)};c.appendChild(b)});
+}catch(e){}})();
+</script>
+</div>
