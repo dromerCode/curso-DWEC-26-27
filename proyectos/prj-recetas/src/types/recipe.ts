@@ -11,6 +11,7 @@ export type Recipe = {
   cookTimeMinutes: number;
   ingredients: string[];
   instructions: string[];
+  favourite?: boolean;
 };
 
 export type RecipesResponse = {
