@@ -13,26 +13,39 @@ function toDifficulty(value: string): DifficultyFilter {
   return 'all';
 }
 
-function toSort(value:string):SortBy {
-  if 
+function toSort(value: string): SortBy {
+  if (value === 'rating') return 'rating';
+  return 'name';
 }
 
 const SearchForm = ({ query, difficulty, sortBy, onlyFav, onSearch }: SearchFormProps) => {
-  function handleSearch(formdata: FormData) {
-    onSearch(String(formdata.get('q')));
+  function handleSearch(formData: FormData) {
+    onSearch(
+      String(formData.get('q')),
+      toDifficulty(String(formData.get('difficulty'))),
+      toSort(String(formData.get('sortBy'))),
+      formData.get('onlyFav') === 'on',
+    );
   }
   return (
     <form action={handleSearch}>
       <label htmlFor="q">Buscar por nombre</label>
-      <input id="q" type="text" name="query" defaultValue={query} />
-      <select name="status" key={difficulty} defaultValue={difficulty}>
+      <input id="q" type="text" name="q" defaultValue={query} />
+      <select name="difficulty" key={difficulty} defaultValue={difficulty}>
         <option value="all">Todas</option>
-        <option value="sortBy" key={sortBy}>Ordenar por</option>
         <option value="Easy">Fácil</option>
         <option value="Medium">Media</option>
         <option value="Hard">Difícil</option>
       </select>
-      <button type='submit'>Buscar</button>
+      <select name="sortBy" key={sortBy} defaultValue={sortBy}>
+        <option value="name">Nombre (A–Z)</option>
+        <option value="rating">Nota (mayor primero)</option>
+      </select>
+      <label>
+        <input type="checkbox" name="onlyFav" defaultChecked={onlyFav} />
+        Solo favoritas
+      </label>
+      <button type="submit">Buscar</button>
     </form>
   );
 };
